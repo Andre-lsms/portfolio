@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  /* fallback: garante que a variável sempre exista, mesmo antes
+     do <body> aplicar a cor vinda do Projecta via style inline */
+  --primary-color: #71562c;
+  --primary-font: var(--font-montserrat), sans-serif;
+}
+
+@theme inline {
+  /* primary vem do Projecta (Site → Identidade Visual); as demais cores
+     fazem parte da identidade fixa do portfólio */
+  --color-primary: var(--primary-color);
+  --color-secondary: #c9ae7b;
+  --color-offwhite: #f8f3ed;
+  --font-sans: var(--primary-font);
+  --font-titulo: var(--font-barlow), sans-serif;
+}
+
+body {
+  background: #f9f8f6;
+  color: var(--primary-color);
+  text-rendering: optimizeLegibility;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Swiper do detalhe do projeto na cor da empresa */
+.project-swiper {
+  --swiper-navigation-color: var(--primary-color);
+  --swiper-pagination-color: var(--primary-color);
+}

@@ -1,66 +1,62 @@
 <div align="center">
-  <img src="frontend/public/logo.webp" alt="Logo do Projeto" width="150"/>
-  <h1>PORTIFÓLIO AS DESIGN</h1>
-  <p>Página de portfólio desenvolvida para exibir os trabalhos e competências de um designer.</p>
-
-  <p>
-    <img src="https://img.shields.io/github/stars/Andre-lsms/portfolio?style=for-the-badge" alt="GitHub Stars"/>
-    <img src="https://img.shields.io/github/last-commit/Andre-lsms/portfolio?style=for-the-badge&logo=github&logoColor=white" alt="Last Commit"/>
-    <img src="https://img.shields.io/github/license/Andre-lsms/portfolio?style=for-the-badge" alt="License"/>
-    <img src="https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=for-the-badge" alt="Status do Projeto"/>
-  </p>
+  <img src="public/logo_as_studio.png" alt="Logo do Projeto" width="150"/>
+  <h1>PORTFÓLIO AS DESIGN</h1>
+  <p>Portfólio de design e edição de vídeo, montado sobre o esqueleto <b>portfolio-canvas</b> e ligado ao <b>Projecta</b>.</p>
 </div>
 
 ---
 
-### 📝 Índice
+Next.js 16 (App Router) + Tailwind 4 + Supabase + Resend + Vercel Speed Insights.
 
-- [Sobre o Projeto](#-sobre-o-projeto)
-- [🚀 Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [🖼️ Preview da Aplicação](#-preview-da-aplicação)
-- [⚙️ Como Executar](#-como-executar)
-- [📄 Licença](#-licença)
-- [👨‍💻 Autor](#-autor)
+Tudo o que é configurável vem do **Projecta** (nome, logo, cor principal, fonte do texto, título e subtítulo da home, destaque em banner/carrossel, texto "Sobre", contatos, endereço, projetos e etiquetas). O que é identidade fixa do portfólio fica no código: cor secundária `#C9AE7B`, fonte dos títulos (Barlow), foto, ferramentas e textos de manifesto.
 
----
-
-### 💡 Sobre o Projeto
-
-Este projeto é uma aplicação web moderna e responsiva criada para funcionar como o portfólio oficial da **AS Design**. O objetivo é apresentar de forma elegante e profissional os melhores trabalhos, detalhar as habilidades e competências, e fornecer um meio de contato direto para potenciais clientes e recrutadores.
-
----
-
-### 🚀 Tecnologias Utilizadas
-
-O projeto foi desenvolvido utilizando as seguintes tecnologias:
-
-- **Frontend:** React.js
-- **Estilização:** Tailwind CSS
-- **Linguagem:** JavaScript
-- **Hospedagem:** Vercel
-
----
-
-### 🖼️ Preview da Aplicação
-
-![Demonstração do Projeto](URL_DO_SEU_GIF_OU_IMAGEM_AQUI)
-
----
-
-### ⚙️ Como Executar
-
-Para executar este projeto localmente, siga os passos abaixo:
+## Rodar
 
 ```bash
-# 1. Clone o repositório
-$ git clone [https://github.com/Andre-lsms/portfolio.git](https://github.com/Andre-lsms/portfolio.git)
-
-# 2. Acesse a pasta do frontend
-$ cd portfolio/frontend
-
-# 3. Instale as dependências
-$ npm install
-
-# 4. Execute a aplicação em modo de desenvolvimento
-$ npm run dev
+cp .env.exemple .env.local
 ```
+
+Preencha `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (ou a antiga `SUPABASE_ANON_KEY`), `ENTERPRISE_ID` (2 para a As Design) e `RESEND_API_KEY` (formulário de contato).
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+## De onde vêm os dados
+
+| O quê | Onde configurar no Projecta | Onde aparece |
+|---|---|---|
+| Nome, logo, cor, fonte | Site → Identidade Visual | cabeçalho, rodapé, botões, títulos |
+| Título e subtítulo | Site → Home | abertura da home (a última linha do título fica na cor secundária) |
+| Destaque (banner/carrossel) | Site → Home | logo abaixo da abertura |
+| Texto "Sobre" | Site → Sobre | seção "Caminho Criativo" da home |
+| Contatos e endereço | Site → Contatos | página de contato (com mapa) e rodapé |
+| Projetos, mídias, etiquetas e "Destaque na home" | Dashboard e Etiquetas | home, `/projetos` e `/projetos/[slug]` |
+
+Campos vazios no Projecta caem nos textos originais do portfólio. As páginas são estáticas e se atualizam no máximo 60 s depois de uma alteração no Projecta.
+
+## Estrutura
+
+```
+src/app/
+  layout.tsx                 carrega o site (getSite), aplica cor e fonte, cabeçalho e rodapé
+  page.tsx                   home
+  projetos/                  galeria com filtro por etiqueta
+  projetos/[slug]/           detalhe do projeto (slider de imagens, vídeos e YouTube)
+  contato/                   formulário + canais do Projecta + mapa
+  api/send-email/route.ts    envio do formulário pelo Resend
+  components/                header, footer, HomeHero, MiniMap, ProjectCard, ProjectCover, ProjectMediaSlider, labelFilter
+  contexts/SiteContext.tsx   useSite() para componentes de cliente
+  lib/                       supabase, site (getSite), site-types, links, media
+  services/                  projetos e etiquetas
+```
+
+`lib/`, `contexts/`, `HomeHero.tsx` e `MiniMap.tsx` são os mesmos do esqueleto; ao corrigir algo neles, leve a correção para o portfolio-canvas também.
+
+## Deploy (Vercel)
+
+O `vercel.json` força o framework **Next.js** (o projeto foi criado como Vite), então o mesmo projeto e o mesmo repositório continuam valendo. Variáveis necessárias: `SUPABASE_URL`, `SUPABASE_ANON_KEY` ou `SUPABASE_PUBLISHABLE_KEY`, `ENTERPRISE_ID` e `RESEND_API_KEY`.
