@@ -1,7 +1,8 @@
 "use client";
 import type { ReactNode } from "react";
-import { useSite } from "@/app/contexts/SiteContext";
-import { emailUrl, instagramUrl, mapsSearchUrl, whatsappUrl } from "@/app/lib/links";
+import { useSite } from "@andre-lsms/projecta-site/client";
+import { SiteLogo } from "@andre-lsms/projecta-site/components";
+import { emailUrl, instagramUrl, mapsSearchUrl, whatsappUrl } from "@andre-lsms/projecta-site";
 import {
   GithubIcon,
   InstagramIcon,
@@ -53,12 +54,24 @@ export default function MyFooter({ fallbackLogo }: { fallbackLogo: string }) {
 
         {/* Coluna Central: Logo */}
         <div className="w-full md:w-1/3 flex justify-center order-1 md:order-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={enterprise.logo_url || fallbackLogo}
-            alt={`Logotipo ${enterprise.name}`}
-            className="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-transform duration-300"
-          />
+          {enterprise.logo_url ? (
+            <SiteLogo
+              enterprise={enterprise}
+              height={48}
+              desktopHeight={64}
+              align="center"
+              priority={false}
+              alt={`Logotipo ${enterprise.name}`}
+              className="transition-transform duration-300 hover:scale-105"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={fallbackLogo}
+              alt={`Logotipo ${enterprise.name}`}
+              className="h-12 md:h-16 w-auto object-contain hover:scale-105 transition-transform duration-300"
+            />
+          )}
         </div>
 
         {/* Coluna Direita: Ícones e Direitos */}

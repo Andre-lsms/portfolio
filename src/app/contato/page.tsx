@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSite } from "@/app/lib/site";
+import { getSite } from "@andre-lsms/projecta-site/server";
 import MiniMap from "@/app/components/MiniMap";
 import ContactForm from "./ContactForm";
 import {
@@ -7,7 +7,7 @@ import {
   instagramUrl,
   phoneUrl,
   whatsappUrl,
-} from "@/app/lib/links";
+} from "@andre-lsms/projecta-site";
 
 export const metadata: Metadata = { title: "Contato" };
 

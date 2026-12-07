@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import type { HeroItem, HeroMode } from "@/app/lib/site-types";
-import { isExternalUrl } from "@/app/lib/links";
+import type { HeroItem, HeroMode } from "@andre-lsms/projecta-site";
+import { isExternalUrl } from "@andre-lsms/projecta-site";
 
 /**
  * Destaque da home configurado no Projecta (Site → Home → Destaque).

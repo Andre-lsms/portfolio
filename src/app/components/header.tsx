@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSite } from "@/app/contexts/SiteContext";
+import { useSite } from "@andre-lsms/projecta-site/client";
+import { SiteLogo } from "@andre-lsms/projecta-site/components";
 
 const NAV = [
   { name: "Home", href: "/" },
@@ -24,12 +25,23 @@ export default function MyHeader({ fallbackLogo }: { fallbackLogo: string }) {
     <header className="fixed top-0 left-0 w-full z-50 bg-primary border-b-4 border-offwhite flex flex-col sm:flex-row sm:items-center sm:justify-between px-6 md:px-20 py-4">
       <div className="flex justify-center sm:justify-start w-full sm:w-auto mb-4 sm:mb-0">
         <Link href="/" aria-label={`${enterprise.name}: página inicial`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={enterprise.logo_url || fallbackLogo}
-            alt={`Logotipo ${enterprise.name}`}
-            className="cursor-pointer h-10 sm:h-12 w-auto object-contain hover:scale-105 transition-transform duration-300"
-          />
+          {enterprise.logo_url ? (
+            // Formato escolhido no Projecta: quadrada (1:1) ou retangular (3:1).
+            <SiteLogo
+              enterprise={enterprise}
+              height={40}
+              desktopHeight={48}
+              alt={`Logotipo ${enterprise.name}`}
+              className="cursor-pointer transition-transform duration-300 hover:scale-105"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={fallbackLogo}
+              alt={`Logotipo ${enterprise.name}`}
+              className="cursor-pointer h-10 sm:h-12 w-auto object-contain hover:scale-105 transition-transform duration-300"
+            />
+          )}
         </Link>
       </div>
 

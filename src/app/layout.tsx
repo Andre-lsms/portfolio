@@ -3,8 +3,9 @@ import { Barlow, DM_Sans, Inter, Montserrat, Playfair_Display } from "next/font/
 import type { CSSProperties } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import { getSite } from "@/app/lib/site";
-import { SiteProvider } from "@/app/contexts/SiteContext";
+import { getSiteState, layoutMetadata, organizationJsonLd } from "@andre-lsms/projecta-site/server";
+import { SiteProvider } from "@andre-lsms/projecta-site/client";
+import { JsonLd } from "@andre-lsms/projecta-site/components";
 import MyHeader from "./components/header";
 import MyFooter from "./components/footer";
 
@@ -41,16 +42,17 @@ const FONTS: Record<string, string> = {
 const FALLBACK_LOGO = "/logo_as_studio_retangular.png";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const site = await getSite();
-  const name = site?.enterprise.name ?? "As Design";
+  const state = await getSiteState();
+  if (state.status !== "ok") {
+    return { title: "Site temporariamente indisponível", robots: { index: false } };
+  }
+  // Título, endereço base e prévia do link (WhatsApp/redes) — do núcleo.
+  const metadata = layoutMetadata(state.site);
   return {
-    title: { default: name, template: `%s · ${name}` },
-    description: site?.home.subtitle ?? undefined,
-    metadataBase: site?.enterprise.web_link
-      ? new URL(site.enterprise.web_link)
-      : undefined,
-    icons: site?.enterprise.logo_url
-      ? { icon: site.enterprise.logo_url }
+    ...metadata,
+    // Sem logo no Projecta, os ícones próprios do portfólio.
+    icons: state.site.enterprise.logo_url
+      ? metadata.icons
       : {
           icon: [
             { url: "/icons/favicon.svg", type: "image/svg+xml" },
@@ -68,25 +70,24 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const site = await getSite();
+  const state = await getSiteState();
   const fontVars = [barlow, montserrat, inter, playfair, dmSans]
     .map((f) => f.variable)
     .join(" ");
 
-  if (!site) {
+  if (state.status !== "ok") {
+    // Empresa suspensa/cancelada no Projecta, ou falha ao carregar.
     return (
       <html lang="pt-BR" className={fontVars}>
         <body className="font-sans">
           <main className="flex min-h-screen items-center justify-center p-8 text-center">
-            <p>
-              Não foi possível carregar o site. Confira SUPABASE_URL,
-              SUPABASE_PUBLISHABLE_KEY e ENTERPRISE_ID no .env.local.
-            </p>
+            <p>Site temporariamente indisponível.</p>
           </main>
         </body>
       </html>
     );
   }
+  const { site } = state;
 
   const cssVars = {
     "--primary-color": site.theme.primary_color || "#71562c",
@@ -99,6 +100,7 @@ export default async function RootLayout({
         className="font-sans antialiased"
         style={cssVars}
       >
+        <JsonLd data={organizationJsonLd(site)} />
         <SiteProvider site={site}>
           <div className="flex min-h-screen w-full flex-col overflow-x-clip">
             <MyHeader fallbackLogo={FALLBACK_LOGO} />
