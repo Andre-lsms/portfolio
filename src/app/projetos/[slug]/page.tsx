@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProjectBySlug } from "@/app/services/product.service";
+import {
+  excerpt,
+  getProductBySlug,
+  getSite,
+  productJsonLd,
+  shareMetadata,
+  siteUrl,
+} from "@andre-lsms/projecta-site/server";
+import { stillOf } from "@andre-lsms/projecta-site";
+import { JsonLd } from "@andre-lsms/projecta-site/components";
 import ProjectMediaSlider from "@/app/components/ProjectMediaSlider";
 
 interface ProjectPageProps {
@@ -12,25 +21,39 @@ export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
-  if (!project) return {};
+  const [project, site] = await Promise.all([getProductBySlug(slug), getSite()]);
+  if (!project || !site) return {};
+  const description =
+    excerpt(project.description) ?? `Veja ${project.title} em ${site.enterprise.name}.`;
+  const path = `/projetos/${project.slug}`;
+  // Prévia no WhatsApp/redes: capa (ou miniatura do vídeo) em JPEG leve.
+  const image = stillOf(project.cover) ?? project.media.map(stillOf).find(Boolean);
   return {
     title: project.title,
-    description: project.description ?? undefined,
+    description,
+    alternates: { canonical: path },
+    ...shareMetadata(site, { title: project.title, description, path, image }),
   };
 }
 
 /** Detalhe do projeto: mídias visíveis na ordem do Projecta + descrição. */
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  // A busca já devolve só projetos ativos da empresa.
-  const project = await getProjectBySlug(slug);
-  if (!project) notFound();
+  // Só projetos ativos da empresa; slug inválido/inexistente → 404 (núcleo).
+  const [project, site] = await Promise.all([getProductBySlug(slug), getSite()]);
+  if (!project || !site) notFound();
 
-  const media = (project.media ?? []).filter((m) => !!m.url);
+  const media = project.media;
+  const origin = siteUrl(site);
 
   return (
     <div className="bg-[#F9F8F6] min-h-screen py-16 px-6 lg:px-24 selection:bg-secondary selection:text-white">
+      <JsonLd
+        data={productJsonLd(site, project, {
+          url: origin ? `${origin}/projetos/${project.slug}` : null,
+          images: media.map(stillOf),
+        })}
+      />
       <div className="max-w-7xl mx-auto">
         {/* --- NAVEGAÇÃO EDITORIAL --- */}
         <nav className="mb-16 lg:mb-24 flex items-center justify-between">
@@ -53,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {media.length > 0 ? (
                 <ProjectMediaSlider
                   title={project.title}
-                  media={media.map((m) => ({ id: m.id, url: m.url!, type: m.type }))}
+                  media={media}
                 />
               ) : (
                 <div className="w-full h-[50vh] flex items-center justify-center uppercase tracking-widest text-[10px] text-primary/20 bg-[#f0f0f0] rounded-3xl">

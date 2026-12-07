@@ -1,5 +1,5 @@
-import { firstOf, mediaKind, youTubeId } from "@/app/lib/media";
-import type { Project } from "@/app/services/product.service";
+import type { ProductSummary } from "@andre-lsms/projecta-site";
+import { youTubeId } from "@andre-lsms/projecta-site";
 
 const motion =
   "scale-100 group-hover:scale-105 transition-transform duration-700 ease-out";
@@ -8,11 +8,10 @@ const motion =
  * Capa do projeto na galeria: imagem, vídeo em loop ou YouTube silencioso.
  * Mantém a proporção natural da mídia (layout em colunas/masonry).
  */
-export default function ProjectCover({ project }: { project: Project }) {
-  const cover = firstOf<{ url: string | null; type: string | null }>(project.cover);
-  const kind = mediaKind(cover);
+export default function ProjectCover({ project }: { project: ProductSummary }) {
+  const cover = project.cover;
 
-  if (!cover?.url || !kind) {
+  if (!cover) {
     return (
       <div className="w-full aspect-square flex items-center justify-center bg-primary/5 text-primary/20 font-bold uppercase text-xs tracking-widest">
         Nenhuma Capa
@@ -20,12 +19,13 @@ export default function ProjectCover({ project }: { project: Project }) {
     );
   }
 
-  if (kind === "youtube") {
+  if (cover.kind === "youtube") {
     const id = youTubeId(cover.url);
     return (
       <div className="w-full aspect-video pointer-events-none overflow-hidden">
         <iframe
-          src={`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0`}
+          // youtube-nocookie: o único domínio do YouTube liberado pela CSP do núcleo.
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0`}
           title={project.title}
           loading="lazy"
           tabIndex={-1}
@@ -36,10 +36,11 @@ export default function ProjectCover({ project }: { project: Project }) {
     );
   }
 
-  if (kind === "video") {
+  if (cover.kind === "video") {
     return (
       <video
         src={cover.url}
+        poster={cover.poster ?? undefined}
         autoPlay
         loop
         muted

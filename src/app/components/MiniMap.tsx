@@ -1,5 +1,5 @@
-import type { SiteAddress } from "@/app/lib/site-types";
-import { mapsEmbedUrl, mapsSearchUrl } from "@/app/lib/links";
+import type { SiteAddress } from "@andre-lsms/projecta-site";
+import { mapsEmbedUrl, mapsSearchUrl } from "@andre-lsms/projecta-site";
 
 /**
  * Mini mapa do endereço da empresa. Clicar em qualquer ponto abre o Google

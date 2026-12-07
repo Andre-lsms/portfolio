@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { Project } from "@/app/services/product.service";
+import type { ProductSummary } from "@andre-lsms/projecta-site";
 import ProjectCover from "./ProjectCover";
 
 /** Cartão de projeto usado na galeria e na home. */
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: ProductSummary }) {
   return (
     <Link
       href={`/projetos/${project.slug}`}
@@ -12,6 +12,11 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="relative overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-700 group-hover:shadow-[0_30px_60px_rgba(113,86,44,0.15)] group-hover:-translate-y-4">
         <div className="absolute inset-0 z-10 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
         <ProjectCover project={project} />
+        {project.featured && (
+          <span className="absolute left-4 top-4 z-20 rounded-full bg-secondary px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white shadow-lg">
+            Destaque
+          </span>
+        )}
       </div>
 
       <div className="mt-6 space-y-2">

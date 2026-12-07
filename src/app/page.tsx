@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getSite } from "@/app/lib/site";
+import { getProducts, getSite } from "@andre-lsms/projecta-site/server";
 import HomeHero from "@/app/components/HomeHero";
 import ProjectCard from "@/app/components/ProjectCard";
-import { getHomeProjects } from "@/app/services/product.service";
 import myphoto from "@/app/assets/foto.png";
 import ps from "@/app/assets/tools/ps.png";
 import ai from "@/app/assets/tools/ai.png";
@@ -39,8 +38,16 @@ const pill =
  * projetos segue a regra do esqueleto (destaques primeiro, depois recentes).
  */
 export default async function Home() {
-  const [site, homeProjects] = await Promise.all([getSite(), getHomeProjects(6)]);
+  // Destaques do Projecta primeiro, completando com os mais recentes.
+  const [site, projects] = await Promise.all([
+    getSite(),
+    getProducts(6, { featuredFirst: true }).catch(() => []),
+  ]);
   if (!site) return null;
+  const homeProjects = {
+    title: projects.some((p) => p.featured) ? "Destaques" : "Novidades",
+    projects,
+  };
 
   const { home, enterprise, about } = site;
   const titleLines = (home.title?.trim() || DEFAULT_TITLE).split("\n");

@@ -49,14 +49,18 @@ src/app/
   projetos/[slug]/           detalhe do projeto (slider de imagens, vídeos e YouTube)
   contato/                   formulário + canais do Projecta + mapa
   api/send-email/route.ts    envio do formulário pelo Resend
-  components/                header, footer, HomeHero, MiniMap, ProjectCard, ProjectCover, ProjectMediaSlider, labelFilter
-  contexts/SiteContext.tsx   useSite() para componentes de cliente
-  lib/                       supabase, site (getSite), site-types, links, media
-  services/                  projetos e etiquetas
+  components/                header, footer, HomeHero, MiniMap, ProjectCard, ProjectCover, ProjectMediaSlider
+  sitemap.ts, robots.ts      do núcleo
 ```
 
-`lib/`, `contexts/`, `HomeHero.tsx` e `MiniMap.tsx` são os mesmos do esqueleto; ao corrigir algo neles, leve a correção para o portfolio-canvas também.
+## Núcleo compartilhado
+
+Dados do Projecta, SEO, prévias de link (WhatsApp), segurança (CSP) e regras do
+catálogo vêm do pacote **`@andre-lsms/projecta-site`** (publicado a partir do
+portfolio-canvas). Aqui fica só o design. Destaques do Projecta aparecem primeiro
+e a logo respeita o formato escolhido (quadrada ou retangular) via `<SiteLogo>`.
+Versões novas do núcleo chegam por PR do Dependabot (segredo `DEPENDABOT_NPM_TOKEN`).
 
 ## Deploy (Vercel)
 
-O `vercel.json` força o framework **Next.js** (o projeto foi criado como Vite), então o mesmo projeto e o mesmo repositório continuam valendo. Variáveis necessárias: `SUPABASE_URL`, `SUPABASE_ANON_KEY` ou `SUPABASE_PUBLISHABLE_KEY`, `ENTERPRISE_ID` e `RESEND_API_KEY`.
+O `vercel.json` força o framework **Next.js** (o projeto foi criado como Vite), então o mesmo projeto e o mesmo repositório continuam valendo. Variáveis necessárias: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ENTERPRISE_ID`, `RESEND_API_KEY` e `NPM_TOKEN` (token classic do GitHub só com `read:packages`, para instalar o núcleo).

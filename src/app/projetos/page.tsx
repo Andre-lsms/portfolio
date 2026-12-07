@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { getProjects } from "@/app/services/product.service";
-import { getLabels } from "@/app/services/label.service";
+import { getLabels, getProducts } from "@andre-lsms/projecta-site/server";
 import ProjectsGallery from "./ProjectsGallery";
 
 export const metadata: Metadata = { title: "Projetos" };
 
-/** Galeria de projetos com filtro por etiqueta (Projecta → Etiquetas). */
+/**
+ * Galeria de projetos: destaques do Projecta primeiro, filtro por etiqueta
+ * (Projecta → Etiquetas).
+ */
 export default async function ProjetosPage() {
-  const [projects, labels] = await Promise.all([getProjects(), getLabels()]);
+  const [projects, labels] = await Promise.all([
+    getProducts(200, { featuredFirst: true }),
+    getLabels(),
+  ]);
 
   return (
     <div className="bg-[#F9F8F6] min-h-screen py-24 px-6 lg:px-24">

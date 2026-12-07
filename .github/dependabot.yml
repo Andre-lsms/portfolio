@@ -1,0 +1,16 @@
+# Abre um PR quando sai versão nova do núcleo @andre-lsms/projecta-site.
+# Precisa do segredo DEPENDABOT_NPM_TOKEN (Settings → Secrets → Dependabot).
+version: 2
+registries:
+  github-npm:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token: ${{ secrets.DEPENDABOT_NPM_TOKEN }}
+updates:
+  - package-ecosystem: npm
+    directory: /
+    registries: [github-npm]
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: "@andre-lsms/projecta-site"

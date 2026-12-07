@@ -2,7 +2,8 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import { mediaKind, youTubeId, type MediaLike } from "@/app/lib/media";
+import type { Media } from "@andre-lsms/projecta-site";
+import { youTubeEmbedUrl, youTubeId } from "@andre-lsms/projecta-site";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -14,7 +15,7 @@ export default function ProjectMediaSlider({
   media,
 }: {
   title: string;
-  media: (MediaLike & { id: number; url: string })[];
+  media: Media[];
 }) {
   return (
     <Swiper
@@ -27,13 +28,14 @@ export default function ProjectMediaSlider({
       className="project-swiper w-full h-[50vh] sm:h-[60vh] lg:h-[75vh] rounded-3xl overflow-hidden bg-[#111]"
     >
       {media.map((item, i) => {
-        const kind = mediaKind(item);
+        const kind = item.kind;
+        const ytId = kind === "youtube" ? youTubeId(item.url) : null;
         return (
           <SwiperSlide key={item.id}>
             <div className="w-full h-full flex items-center justify-center">
               {kind === "youtube" ? (
                 <iframe
-                  src={`https://www.youtube.com/embed/${youTubeId(item.url)}`}
+                  src={ytId ? youTubeEmbedUrl(ytId) : undefined}
                   title={`${title} — vídeo ${i + 1}`}
                   className="w-full h-full"
                   loading="lazy"
@@ -43,6 +45,7 @@ export default function ProjectMediaSlider({
               ) : kind === "video" ? (
                 <video
                   src={item.url}
+                  poster={item.poster ?? undefined}
                   controls
                   preload="metadata"
                   className="w-full h-full object-contain"
