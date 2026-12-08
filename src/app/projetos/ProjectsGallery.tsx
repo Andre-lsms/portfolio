@@ -2,6 +2,7 @@
 
 import type { Label, ProductSummary } from "@andre-lsms/projecta-site";
 import { useCatalog } from "@andre-lsms/projecta-site/client";
+import { CatalogControls, EmptyState } from "@andre-lsms/projecta-site/ui";
 import ProjectCard from "@/app/components/ProjectCard";
 
 /**
@@ -18,33 +19,18 @@ export default function ProjectsGallery({
 }) {
   const c = useCatalog(projects, labels, { defaultSort: "featured", pageSize: 200, syncUrl: false });
 
-  const options = [{ key: "", label: "Todos" }].concat(
-    c.labels.map((l) => ({ key: l.name, label: l.name })),
-  );
-
   return (
     <>
       {c.labels.length > 0 && (
-        <div className="no-scrollbar mb-16 flex snap-x gap-3 overflow-x-auto pb-2 lg:flex-wrap lg:overflow-visible">
-          {options.map((option) => {
-            const isActive = c.label === option.key;
-            return (
-              <button
-                key={option.key || "todos"}
-                type="button"
-                onClick={() => c.setLabel(option.key)}
-                aria-pressed={isActive}
-                className={`shrink-0 snap-start cursor-pointer rounded-full border px-6 py-3 text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${
-                  isActive
-                    ? "border-primary bg-primary text-white shadow-lg"
-                    : "border-primary/15 bg-white text-primary/60 hover:border-secondary hover:text-primary"
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
+        <CatalogControls
+          catalog={c}
+          search={false}
+          sort={false}
+          summary={false}
+          chipVariant="outline"
+          allLabel="Todos"
+          className="mb-16"
+        />
       )}
 
       {c.visible.length > 0 ? (
@@ -54,9 +40,10 @@ export default function ProjectsGallery({
           ))}
         </div>
       ) : (
-        <p className="text-center py-20 font-bold uppercase tracking-widest text-[10px] text-primary/40">
-          Nenhum projeto encontrado.
-        </p>
+        <EmptyState
+          title="Nenhum projeto encontrado"
+          action={c.label ? { label: "Ver todos", onClick: c.clear } : undefined}
+        />
       )}
     </>
   );

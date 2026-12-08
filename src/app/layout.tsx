@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Barlow, DM_Sans, Inter, Montserrat, Playfair_Display } from "next/font/google";
 import type { CSSProperties } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import "@andre-lsms/projecta-site/ui.css";
 import "./globals.css";
 import { getSiteState, layoutMetadata, organizationJsonLd } from "@andre-lsms/projecta-site/server";
 import { SiteProvider } from "@andre-lsms/projecta-site/client";
 import { JsonLd } from "@andre-lsms/projecta-site/components";
+import { SiteUnavailable } from "@andre-lsms/projecta-site/ui";
 import MyHeader from "./components/header";
 import MyFooter from "./components/footer";
 
@@ -80,9 +82,7 @@ export default async function RootLayout({
     return (
       <html lang="pt-BR" className={fontVars}>
         <body className="font-sans">
-          <main className="flex min-h-screen items-center justify-center p-8 text-center">
-            <p>Site temporariamente indisponível.</p>
-          </main>
+          <SiteUnavailable status={state.status} />
         </body>
       </html>
     );

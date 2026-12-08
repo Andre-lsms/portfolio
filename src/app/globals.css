@@ -30,8 +30,31 @@ body {
   display: none;
 }
 
-/* Swiper do detalhe do projeto na cor da empresa */
-.project-swiper {
-  --swiper-navigation-color: var(--primary-color);
-  --swiper-pagination-color: var(--primary-color);
+/* Componentes da biblioteca (@andre-lsms/projecta-site/ui.css) na
+   identidade do portfólio */
+:root {
+  --pj-radius: 1.5rem;
+  --pj-surface: #f0ece6;
+  --pj-line: rgb(113 86 44 / 0.15);
+  --pj-control-fg: var(--primary-color);
+}
+body {
+  --pj-primary: var(--primary-color);
+  --pj-on-primary: #fff;
+  --pj-accent: var(--primary-color);
+  --pj-muted: color-mix(in srgb, var(--primary-color) 60%, transparent);
+  --pj-dot: color-mix(in srgb, var(--primary-color) 25%, transparent);
+}
+/* Chips no estilo editorial do portfólio */
+.pj-chip {
+  height: auto;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pj-chip-action[aria-pressed="true"] {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
 }
