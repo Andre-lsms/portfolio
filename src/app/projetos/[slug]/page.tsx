@@ -11,7 +11,7 @@ import {
 } from "@andre-lsms/projecta-site/server";
 import { stillOf } from "@andre-lsms/projecta-site";
 import { JsonLd } from "@andre-lsms/projecta-site/components";
-import ProjectMediaSlider from "@/app/components/ProjectMediaSlider";
+import { MediaCarousel, ShareButton, WhatsAppButton } from "@andre-lsms/projecta-site/ui";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -45,12 +45,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const media = project.media;
   const origin = siteUrl(site);
+  const url = origin ? `${origin}/projetos/${project.slug}` : undefined;
 
   return (
     <div className="bg-[#F9F8F6] min-h-screen py-16 px-6 lg:px-24 selection:bg-secondary selection:text-white">
       <JsonLd
         data={productJsonLd(site, project, {
-          url: origin ? `${origin}/projetos/${project.slug}` : null,
+          url: url ?? null,
           images: media.map(stillOf),
         })}
       />
@@ -74,9 +75,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="w-full lg:w-2/3 order-2 lg:order-1">
             <div className="relative bg-white p-2 sm:p-3 rounded-[2rem] shadow-2xl border border-primary/5 overflow-hidden group">
               {media.length > 0 ? (
-                <ProjectMediaSlider
+                <MediaCarousel
                   title={project.title}
                   media={media}
+                  aspectRatio="4 / 3"
+                  autoplay={8000}
+                  className="rounded-3xl overflow-hidden"
                 />
               ) : (
                 <div className="w-full h-[50vh] flex items-center justify-center uppercase tracking-widest text-[10px] text-primary/20 bg-[#f0f0f0] rounded-3xl">
@@ -100,6 +104,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {project.description}
               </div>
             )}
+
+            {/* Somem sozinhos sem WhatsApp no Projecta; compartilhar sempre aparece. */}
+            <div className="flex flex-wrap gap-3">
+              <WhatsAppButton product={{ title: project.title, url }}>Pedir orçamento</WhatsAppButton>
+              <ShareButton title={project.title} className="text-primary" />
+            </div>
           </aside>
         </div>
       </div>

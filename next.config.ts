@@ -17,6 +17,5 @@ export default withProjecta(
       ];
     },
   },
-  // data: nas fontes: ícones das setas do Swiper (galeria do projeto).
-  { redirects: false, font: ["data:"] },
+  { redirects: false },
 );
